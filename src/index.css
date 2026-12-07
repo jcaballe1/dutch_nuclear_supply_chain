@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F7F5F0;
+    color: #0F172A;
+  }
+
+  .font-serif-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Continuous pulse animations along SVG flow vectors */
+@keyframes flow-forward {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flow-fast {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-line-fuel {
+  stroke-dasharray: 7 11;
+  animation: flow-forward 1.8s linear infinite;
+}
+
+/* Electricity: long, near-continuous dashes so it never reads as a (sparse, orange) waste line.
+   Dash period must divide the 48px keyframe offset for a seamless loop. */
+.flow-line-power {
+  stroke-dasharray: 18 6;
+  animation: flow-fast 1.0s linear infinite;
+}
+
+.flow-line-waste {
+  stroke-dasharray: 8 14;
+  animation: flow-forward 2.2s linear infinite;
+}
+
+.flow-line-medical {
+  stroke-dasharray: 6 10;
+  animation: flow-fast 1.2s linear infinite;
+}
+
+/* Cyclotron route: dotted to stay distinct from the reactor isotope route */
+.flow-line-cyclotron {
+  stroke-dasharray: 0.1 7;
+  animation: flow-fast 1.2s linear infinite;
+}
+
+/* Interactive focus & dimming */
+.track-group, .hub-node, .peripheral-node {
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.is-dimmed {
+  opacity: 0.16 !important;
+  filter: grayscale(85%);
+}
+
+.is-highlighted {
+  opacity: 1 !important;
+}
+
+/* Subtle architectural drafting grid */
+.bg-atlas-grid {
+  background-color: #F7F5F0;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
