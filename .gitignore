@@ -20,3 +20,11 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Instructions to push changes
+# Run these steps from the inner `material_flow_app` directory
+git status
+git add .
+git status
+git commit -m "Your commit message"
+git push
